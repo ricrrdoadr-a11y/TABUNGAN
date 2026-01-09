@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Savings Journey | Kei & Car</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            /* Light Mode Colors */
+            --bg-color: #fef7ff;
+            --card-bg: #ffffff;
+            --text-primary: #3a2c4d;
+            --text-secondary: #6b5b7a;
+            --border-color: #e8e0f0;
+            --shadow: rgba(149, 157, 165, 0.1);
+            
+            /* Kei's Colors */
+            --kei-primary: #ff9ed8;
+            --kei-secondary: #ffd4ec;
+            --kei-accent: #e83d9e;
+            
+            /* Car's Colors */
+            --car-primary: #8ec5fc;
+            --car-secondary: #d2e7ff;
+            --car-accent: #4a8fe7;
+            
+            /* Common */
+            --success: #6bcf7f;
+            --warning: #ffb74d;
+            --danger: #ff6b6b;
+            --radius: 20px;
+            --transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.1);
+        }
+        
+        /* Dark Mode Colors */
+        .dark-mode {
+            --bg-color: #1a1a2e;
+            --card-bg: #2d2b55;
+            --text-primary: #f0e6ff;
+            --text-secondary: #b8b2cc;
+            --border-color: #3d3a5c;
+            --shadow: rgba(0, 0, 0, 0.25);
+            
+            --kei-primary: #ff6bb5;
+            --kei-secondary: #7a3a5f;
+            --kei-accent: #ff9ed8;
+            
+            --car-primary: #5ca8ff;
+            --car-secondary: #2a4a7a;
+            --car-accent: #8ec5fc;
+            
+            --success: #4caf50;
+            --warning: #ff9800;
+            --danger: #f44336;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', 'Poppins', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            min-height: 100vh;
+            padding: 20px;
+            transition: var(--transition);
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        
+        /* Header Styles */
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0 30px;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+        
+        .header-left h1 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--kei-primary), var(--car-primary));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 5px;
+        }
+        
+        .header-left p {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        /* Theme Toggle */
+        .theme-toggle {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: var(--card-bg);
+            padding: 12px 20px;
+            border-radius: 50px;
+            box-shadow: 0 5px 15px var(--shadow);
+            cursor: pointer;
+            transition: var(--transition);
+            border: 2px solid var(--border-color);
+        }
+        
+        .theme-toggle:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px var(--shadow);
+        }
+        
+        .theme-icon {
+            font-size: 1.4rem;
+            color: var(--text-primary);
+        }
+        
+        .theme-text {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        /* Main Content Layout */
+        .couple-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        /* Person Sections */
+        .person-section {
+            flex: 1;
+            min-width: 300px;
+            padding: 30px;
+            border-radius: var(--radius);
+            background-color: var(--card-bg);
+            box-shadow: 0 10px 30px var(--shadow);
+            transition: var(--transition);
+            border: 2px solid var(--border-color);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .person-section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 35px var(--shadow);
+        }
+        
+        .kei-section {
+            border-top: 8px solid var(--kei-primary);
+        }
+        
+        .car-section {
+            border-top: 8px solid var(--car-primary);
+        }
+        
+        /* Creative Photo Frames */
+        .photo-frame {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            width: 120px;
+            height: 120px;
+            z-index: 1;
+            transition: var(--transition);
+            transform-origin: center;
+        }
+        
+        .photo-frame:hover {
+            transform: rotate(5deg) scale(1.05);
+        }
+        
+        .photo-frame-inner {
+            width: 100%;
+            height: 100%;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+            border: 4px solid;
+        }
+        
+        .kei-section .photo-frame-inner {
+            border-color: var(--kei-primary);
+            background: linear-gradient(45deg, var(--kei-secondary), #fff);
+        }
+        
+        .car-section .photo-frame-inner {
+            border-color: var(--car-primary);
+            background: linear-gradient(45deg, var(--car-secondary), #fff);
+        }
+        
+        .photo-frame-inner::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, transparent 40%, rgba(255,255,255,0.3) 50%, transparent 60%);
+            z-index: 2;
+            animation: shine 3s infinite linear;
+        }
+        
+        .photo-emoji {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4.5rem;
+            filter: drop-shadow(2px 4px 6px rgba(0,0,0,0.2));
+            transition: var(--transition);
+        }
+        
+        .photo-frame:hover .photo-emoji {
+            transform: scale(1.1);
+        }
+        
+        .photo-decoration {
+            position: absolute;
+            width: 30px;
+            height: 30px;
+            background: var(--kei-primary);
+            border-radius: 50%;
+            top: -10px;
+            right: -10px;
+            z-index: 3;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        .car-section .photo-decoration {
+            background: var(--car-primary);
+            animation-delay: 0.5s;
+        }
+        
+        .photo-decoration:nth-child(2) {
+            width: 20px;
+            height: 20px;
+            top: 110px;
+            right: -5px;
+            animation-delay: 0.7s;
+        }
+        
+        /* Section Titles */
+        .section-title {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px dashed var(--border-color);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .title-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .kei-title-icon {
+            background: linear-gradient(135deg, var(--kei-primary), var(--kei-accent));
+        }
+        
+        .car-title-icon {
+            background: linear-gradient(135deg, var(--car-primary), var(--car-accent));
+        }
+        
+        .title-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+        }
+        
+        .kei-title-text {
+            color: var(--kei-accent);
+        }
+        
+        .car-title-text {
+            color: var(--car-accent);
+        }
+        
+        /* Savings Display */
+        .savings-display {
+            text-align: center;
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            background-color: var(--bg-color);
+            border: 2px solid;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .savings-display::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+        }
+        
+        .kei-savings {
+            border-color: var(--kei-secondary);
+        }
+        
+        .kei-savings::before {
+            background: linear-gradient(90deg, var(--kei-primary), var(--kei-accent));
+        }
+        
+        .car-savings {
+            border-color: var(--car-secondary);
+        }
+        
+        .car-savings::before {
+            background: linear-gradient(90deg, var(--car-primary), var(--car-accent));
+        }
+        
+        .savings-label {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 10px;
+        }
+        
+        .savings-amount {
+            font-size: 3.2rem;
+            font-weight: 800;
+            letter-spacing: 1px;
+            transition: var(--transition);
+        }
+        
+        .kei-amount {
+            color: var(--kei-accent);
+        }
+        
+        .car-amount {
+            color: var(--car-accent);
+        }
+        
+        /* Input Areas */
+        .input-area {
+            margin: 25px 0;
+            padding: 25px;
+            border-radius: var(--radius);
+            background-color: var(--bg-color);
+            border: 1px solid var(--border-color);
+            position: relative;
+        }
+        
+        .input-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            color: var(--text-primary);
+        }
+        
+        .input-title i {
+            color: var(--text-secondary);
+        }
+        
+        .input-group {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+            flex-wrap: wrap;
+        }
+        
+        .input-field {
+            flex: 1;
+            min-width: 200px;
+            padding: 15px;
+            border-radius: 12px;
+            border: 2px solid var(--border-color);
+            background-color: var(--card-bg);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: var(--transition);
+        }
+        
+        .input-field:focus {
+            outline: none;
+            border-color: var(--kei-primary);
+            box-shadow: 0 0 0 3px rgba(255, 158, 216, 0.2);
+        }
+        
+        .car-input:focus {
+            border-color: var(--car-primary);
+            box-shadow: 0 0 0 3px rgba(142, 197, 252, 0.2);
+        }
+        
+        .input-field::placeholder {
+            color: var(--text-secondary);
+        }
+        
+        /* Buttons */
+        .btn {
+            padding: 15px 25px;
+            border-radius: 12px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .btn-add {
+            background: linear-gradient(135deg, var(--kei-primary), var(--kei-accent));
+            color: white;
+        }
+        
+        .btn-add:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(232, 61, 158, 0.3);
+        }
+        
+        .car-btn {
+            background: linear-gradient(135deg, var(--car-primary), var(--car-accent));
+        }
+        
+        .car-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(74, 143, 231, 0.3);
+        }
+        
+        .undo-btn {
+            background: linear-gradient(135deg, var(--warning), #ff9800);
+            color: white;
+            padding: 12px 20px;
+            animation: pulseUndo 2s infinite;
+        }
+        
+        .undo-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 183, 77, 0.3);
+        }
+        
+        .undo-btn:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            animation: none;
+        }
+        
+        .undo-btn:disabled:hover {
+            transform: none;
+            box-shadow: none;
+        }
+        
+        /* Income Undo Area */
+        .income-undo-area {
+            display: flex;
+            justify-content: flex-end;
+            margin-top: 15px;
+            opacity: 0;
+            transform: translateY(-10px);
+            transition: var(--transition);
+            height: 0;
+            overflow: hidden;
+        }
+        
+        .income-undo-area.show {
+            opacity: 1;
+            transform: translateY(0);
+            height: auto;
+        }
+        
+        /* Expenses List */
+        .expenses-list {
+            margin-top: 20px;
+        }
+        
+        .expense-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 18px;
+            margin-bottom: 15px;
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            box-shadow: 0 3px 10px var(--shadow);
+            border-left: 5px solid;
+            animation: slideIn 0.5s ease-out;
+            transition: var(--transition);
+        }
+        
+        .expense-item:hover {
+            transform: translateX(5px);
+        }
+        
+        .kei-expense-item {
+            border-left-color: var(--kei-primary);
+        }
+        
+        .car-expense-item {
+            border-left-color: var(--car-primary);
+        }
+        
+        .expense-details {
+            flex: 1;
+        }
+        
+        .expense-amount {
+            font-weight: 700;
+            font-size: 1.3rem;
+            margin-right: 20px;
+            min-width: 120px;
+        }
+        
+        .kei-expense-amount {
+            color: var(--kei-accent);
+        }
+        
+        .car-expense-amount {
+            color: var(--car-accent);
+        }
+        
+        .expense-type {
+            color: var(--text-secondary);
+            font-size: 1.1rem;
+        }
+        
+        .delete-expense {
+            background: none;
+            border: none;
+            color: var(--danger);
+            font-size: 1.3rem;
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 8px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .delete-expense:hover {
+            background-color: rgba(255, 107, 107, 0.1);
+            transform: rotate(90deg);
+        }
+        
+        .empty-message {
+            text-align: center;
+            color: var(--text-secondary);
+            font-style: italic;
+            padding: 30px;
+            border: 2px dashed var(--border-color);
+            border-radius: 12px;
+        }
+        
+        /* Numeric Keypad */
+        .keypad-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            display: flex;
+            align-items: flex-end;
+            justify-content: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s, visibility 0.3s;
+        }
+        
+        .keypad-container.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .keypad {
+            background-color: var(--card-bg);
+            width: 100%;
+            max-width: 500px;
+            border-radius: 25px 25px 0 0;
+            padding: 30px;
+            transform: translateY(100%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            box-shadow: 0 -10px 40px rgba(0, 0, 0, 0.2);
+        }
+        
+        .keypad-container.show .keypad {
+            transform: translateY(0);
+        }
+        
+        .keypad-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        
+        .keypad-title {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+        
+        .keypad-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: var(--transition);
+            padding: 5px;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .keypad-close:hover {
+            background-color: var(--border-color);
+            color: var(--text-primary);
+        }
+        
+        .keypad-display {
+            width: 100%;
+            padding: 20px;
+            font-size: 2.5rem;
+            text-align: center;
+            border: 2px solid var(--border-color);
+            border-radius: 15px;
+            margin-bottom: 25px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            font-weight: 700;
+            letter-spacing: 1px;
+        }
+        
+        .keypad-keys {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+        
+        .keypad-key {
+            padding: 22px;
+            font-size: 1.6rem;
+            border: none;
+            border-radius: 12px;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            cursor: pointer;
+            transition: var(--transition);
+            font-weight: 600;
+        }
+        
+        .keypad-key:hover {
+            background-color: var(--border-color);
+            transform: translateY(-3px);
+        }
+        
+        .keypad-key.enter {
+            background: linear-gradient(135deg, var(--kei-primary), var(--kei-accent));
+            color: white;
+            grid-column: span 2;
+        }
+        
+        .car-keypad .keypad-key.enter {
+            background: linear-gradient(135deg, var(--car-primary), var(--car-accent));
+        }
+        
+        .keypad-key.clear {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 25px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+            margin-top: 30px;
+            border-top: 1px solid var(--border-color);
+        }
+        
+        .heart {
+            color: #ff6b6b;
+            display: inline-block;
+            animation: heartbeat 1.5s infinite;
+        }
+        
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateX(-20px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+        
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            5% { transform: scale(1.2); }
+            10% { transform: scale(1.1); }
+            15% { transform: scale(1.3); }
+            20% { transform: scale(1); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1); opacity: 1; }
+            50% { transform: scale(1.05); opacity: 0.9; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        
+        @keyframes pulseUndo {
+            0% { box-shadow: 0 5px 15px rgba(255, 183, 77, 0.2); }
+            50% { box-shadow: 0 5px 20px rgba(255, 183, 77, 0.4); }
+            100% { box-shadow: 0 5px 15px rgba(255, 183, 77, 0.2); }
+        }
+        
+        @keyframes balanceUpdate {
+            0% { transform: scale(1); }
+            25% { transform: scale(1.1); }
+            50% { transform: scale(1.05); }
+            75% { transform: scale(1.07); }
+            100% { transform: scale(1); }
+        }
+        
+        @keyframes shine {
+            0% { background-position: -100px; }
+            100% { background-position: 200px; }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-5px); }
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 992px) {
+            .couple-container {
+                flex-direction: column;
+            }
+            
+            .person-section {
+                min-width: 100%;
+            }
+            
+            .photo-frame {
+                width: 100px;
+                height: 100px;
+                top: 15px;
+                right: 15px;
+            }
+            
+            .photo-emoji {
+                font-size: 3.5rem;
+            }
+        }
+        
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .savings-amount {
+                font-size: 2.5rem;
+            }
+            
+            .input-group {
+                flex-direction: column;
+            }
+            
+            .input-field {
+                min-width: 100%;
+            }
+            
+            .photo-frame {
+                width: 90px;
+                height: 90px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .photo-emoji {
+                font-size: 3rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .section-title {
+                flex-direction: column;
+                text-align: center;
+                gap: 10px;
+                padding-right: 100px;
+            }
+            
+            .title-text {
+                font-size: 1.5rem;
+            }
+            
+            .savings-amount {
+                font-size: 2rem;
+            }
+            
+            .keypad {
+                padding: 20px;
+            }
+            
+            .keypad-key {
+                padding: 18px;
+                font-size: 1.4rem;
+            }
+            
+            .photo-frame {
+                width: 80px;
+                height: 80px;
+                top: 10px;
+                right: 10px;
+            }
+            
+            .photo-emoji {
+                font-size: 2.5rem;
+            }
+            
+            .photo-decoration {
+                width: 20px;
+                height: 20px;
+                font-size: 0.8rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-mode">
+    <div class="container">
+        <header>
+            <div class="header-left">
+                <h1>Our Savings Journey</h1>
+                <p>Tracking our weekly allowance and expenses together 💕</p>
+            </div>
+            
+            <div class="theme-toggle" id="theme-toggle">
+                <div class="theme-icon">
+                    <i class="fas fa-moon"></i>
+                </div>
+                <div class="theme-text">Dark Mode</div>
+            </div>
+        </header>
+        
+        <div class="couple-container">
+            <!-- Kei's Section -->
+            <section class="person-section kei-section">
+                <div class="photo-frame">
+                    <div class="photo-frame-inner">
+                        <div class="photo-emoji"></div>
+                    </div>
+                    <div class="photo-decoration"></div>
+                    <div class="photo-decoration"></div>
+                </div>
+                
+                <div class="section-title">
+                    <div class="title-icon kei-title-icon">
+                        <i class="fas fa-heart"></i>
+                    </div>
+                    <div class="title-text kei-title-text">Kei's Love Nest Fund</div>
+                </div>
+                
+                <div class="savings-display kei-savings">
+                    <div class="savings-label">Current Total Savings</div>
+                    <div class="savings-amount kei-amount" id="kei-savings">IDR 0</div>
+                </div>
+                
+                <div class="input-area">
+                    <h3 class="input-title"><i class="fas fa-money-bill-wave"></i> Weekly Allowance</h3>
+                    <div class="input-group">
+                        <input type="text" class="input-field kei-income-amount" placeholder="Amount (IDR)" readonly>
+                        <input type="date" class="input-field kei-income-date">
+                        <button class="btn btn-add" id="kei-add-income">
+                            <i class="fas fa-plus-circle"></i> Add Income
+                        </button>
+                    </div>
+                    <div class="income-undo-area" id="kei-undo-area">
+                        <button class="btn undo-btn" id="kei-undo-income" disabled>
+                            <i class="fas fa-undo"></i> Undo Last Income
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <h3 class="input-title"><i class="fas fa-shopping-cart"></i> This Week's Expenses</h3>
+                    <div class="input-group">
+                        <input type="text" class="input-field kei-expense-amount" placeholder="Amount (IDR)" readonly>
+                        <input type="text" class="input-field kei-expense-type" placeholder="Description (e.g., Coffee, Lunch)">
+                        <button class="btn btn-add" id="kei-add-expense">
+                            <i class="fas fa-plus-circle"></i> Add Expense
+                        </button>
+                    </div>
+                    
+                    <div class="expenses-list" id="kei-expenses">
+                        <div class="empty-message">No expenses yet. Add your first expense above!</div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Car's Section -->
+            <section class="person-section car-section">
+                <div class="photo-frame">
+                    <div class="photo-frame-inner">
+                        <div class="photo-emoji"></div>
+                    </div>
+                    <div class="photo-decoration"></div>
+                    <div class="photo-decoration"></div>
+                </div>
+                
+                <div class="section-title">
+                    <div class="title-icon car-title-icon">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="title-text car-title-text">Car's Future Dreams Fund</div>
+                </div>
+                
+                <div class="savings-display car-savings">
+                    <div class="savings-label">Current Total Savings</div>
+                    <div class="savings-amount car-amount" id="car-savings">IDR 0</div>
+                </div>
+                
+                <div class="input-area">
+                    <h3 class="input-title"><i class="fas fa-money-bill-wave"></i> Weekly Allowance</h3>
+                    <div class="input-group">
+                        <input type="text" class="input-field car-income-amount car-input" placeholder="Amount (IDR)" readonly>
+                        <input type="date" class="input-field car-income-date">
+                        <button class="btn btn-add car-btn" id="car-add-income">
+                            <i class="fas fa-plus-circle"></i> Add Income
+                        </button>
+                    </div>
+                    <div class="income-undo-area" id="car-undo-area">
+                        <button class="btn undo-btn" id="car-undo-income" disabled>
+                            <i class="fas fa-undo"></i> Undo Last Income
+                        </button>
+                    </div>
+                </div>
+                
+                <div class="input-area">
+                    <h3 class="input-title"><i class="fas fa-shopping-cart"></i> This Week's Expenses</h3>
+                    <div class="input-group">
+                        <input type="text" class="input-field car-expense-amount car-input" placeholder="Amount (IDR)" readonly>
+                        <input type="text" class="input-field car-expense-type" placeholder="Description (e.g., Games, Hangout)">
+                        <button class="btn btn-add car-btn" id="car-add-expense">
+                            <i class="fas fa-plus-circle"></i> Add Expense
+                        </button>
+                    </div>
+                    
+                    <div class="expenses-list" id="car-expenses">
+                        <div class="empty-message">No expenses yet. Add your first expense above!</div>
+                    </div>
+                </div>
+            </section>
+        </div>
+        
+        <footer>
+            <p>Made with <span class="heart">❤</span> for Kei & Car | Saving together for a bright future</p>
+        </footer>
+    </div>
+    
+    <!-- Numeric Keypad -->
+    <div class="keypad-container" id="keypad-container">
+        <div class="keypad" id="keypad">
+            <div class="keypad-header">
+                <div class="keypad-title">Enter Amount (IDR)</div>
+                <button class="keypad-close" id="keypad-close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="keypad-display" id="keypad-display">0</div>
+            <div class="keypad-keys" id="keypad-keys">
+                <button class="keypad-key" data-value="1">1</button>
+                <button class="keypad-key" data-value="2">2</button>
+                <button class="keypad-key" data-value="3">3</button>
+                <button class="keypad-key" data-value="4">4</button>
+                <button class="keypad-key" data-value="5">5</button>
+                <button class="keypad-key" data-value="6">6</button>
+                <button class="keypad-key" data-value="7">7</button>
+                <button class="keypad-key" data-value="8">8</button>
+                <button class="keypad-key" data-value="9">9</button>
+                <button class="keypad-key" data-value=".">.</button>
+                <button class="keypad-key" data-value="0">0</button>
+                <button class="keypad-key clear" id="keypad-clear">C</button>
+                <button class="keypad-key enter" id="keypad-enter">Done</button>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // URL Google Apps Script - PASTIKAN URL INI BENAR
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyIQo2MNbblA2RGstxN_QdTpDvBmoSIcRM-Tkle7Et4_XfN7tcIErxJVAElZOIjVew/exec';
+        
+        // Initialize data for Kei and Car - starting from 0
+        let savingsData = {
+            kei: {
+                savings: 0,
+                income: [],
+                expenses: [],
+                lastIncomeIndex: -1
+            },
+            car: {
+                savings: 0,
+                income: [],
+                expenses: [],
+                lastIncomeIndex: -1
+            }
+        };
+
+        // DOM Elements
+        const keiSavingsEl = document.getElementById('kei-savings');
+        const carSavingsEl = document.getElementById('car-savings');
+        const keiExpensesList = document.getElementById('kei-expenses');
+        const carExpensesList = document.getElementById('car-expenses');
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = themeToggle.querySelector('.theme-icon i');
+        const themeText = themeToggle.querySelector('.theme-text');
+        
+        // Undo buttons
+        const keiUndoBtn = document.getElementById('kei-undo-income');
+        const carUndoBtn = document.getElementById('car-undo-income');
+        const keiUndoArea = document.getElementById('kei-undo-area');
+        const carUndoArea = document.getElementById('car-undo-area');
+        
+        // Keypad elements
+        const keypadContainer = document.getElementById('keypad-container');
+        const keypadDisplay = document.getElementById('keypad-display');
+        const keypadEnter = document.getElementById('keypad-enter');
+        const keypadClear = document.getElementById('keypad-clear');
+        const keypadClose = document.getElementById('keypad-close');
+        
+        // State for current input being edited
+        let currentInputField = null;
+        let currentPerson = null;
+        let currentInputType = null;
+        
+        // Backup queue for failed submissions
+        let backupQueue = JSON.parse(localStorage.getItem('savingsBackupQueue') || '[]');
+        
+        // ================== GOOGLE SHEETS FUNCTIONS ==================
+        
+        // Fungsi untuk menyimpan data ke Google Sheet (FIXED VERSION)
+        function saveToGoogleSheet(data) {
+            return new Promise(async (resolve, reject) => {
+                try {
+                    console.log('📤 Mengirim data ke Google Sheet:', data);
+                    
+                    // Buat FormData untuk mengirim data
+                    const formData = new FormData();
+                    formData.append('type', data.type);
+                    formData.append('person', data.person);
+                    formData.append('amount', data.amount);
+                    
+                    if (data.type === 'income') {
+                        formData.append('date', data.date);
+                    } else if (data.type === 'expense') {
+                        formData.append('expenseType', data.expenseType);
+                    }
+                    
+                    formData.append('timestamp', new Date().toISOString());
+                    
+                    // Kirim menggunakan fetch dengan metode POST
+                    const response = await fetch(GOOGLE_SCRIPT_URL, {
+                        method: 'POST',
+                        body: formData,
+                        mode: 'no-cors' // Mode no-cors untuk menghindari CORS error
+                    });
+                    
+                    console.log('✅ Data berhasil dikirim ke Google Sheet');
+                    resolve(true);
+                    
+                } catch (error) {
+                    console.error('❌ Error saving to Google Sheet:', error);
+                    
+                    // Simpan ke backup queue jika gagal
+                    addToBackupQueue(data);
+                    resolve(false); // Tetap resolve agar app tidak error
+                }
+            });
+        }
+        
+        // Fungsi untuk menyimpan income ke Google Sheet
+        function saveIncomeToSheet(person, amount, date) {
+            const data = {
+                type: 'income',
+                person: person,
+                amount: amount,
+                date: date,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveToGoogleSheet(data);
+        }
+        
+        // Fungsi untuk menyimpan expense ke Google Sheet
+        function saveExpenseToSheet(person, amount, expenseType) {
+            const data = {
+                type: 'expense',
+                person: person,
+                amount: amount,
+                expenseType: expenseType,
+                timestamp: new Date().toISOString()
+            };
+            
+            saveToGoogleSheet(data);
+        }
+        
+        // Backup queue system
+        function addToBackupQueue(data) {
+            backupQueue.push({
+                data: data,
+                timestamp: new Date().toISOString(),
+                retryCount: 0
+            });
+            
+            // Simpan ke localStorage
+            localStorage.setItem('savingsBackupQueue', JSON.stringify(backupQueue));
+            
+            console.log('📦 Data disimpan ke backup queue. Total backup:', backupQueue.length);
+            
+            // Tampilkan notifikasi kecil
+            showBackupNotification();
+        }
+        
+        function retryBackupQueue() {
+            if (backupQueue.length === 0) return;
+            
+            console.log('🔄 Mencoba mengirim ulang backup queue...');
+            
+            // Coba kirim data pertama di queue
+            const backupItem = backupQueue[0];
+            
+            saveToGoogleSheet(backupItem.data).then(success => {
+                if (success) {
+                    // Hapus dari queue jika berhasil
+                    backupQueue.shift();
+                    localStorage.setItem('savingsBackupQueue', JSON.stringify(backupQueue));
+                    console.log('✅ Backup berhasil dikirim. Sisa backup:', backupQueue.length);
+                } else {
+                    // Tambah retry count
+                    backupItem.retryCount++;
+                    
+                    // Jika sudah terlalu banyak retry, pindahkan ke akhir queue
+                    if (backupItem.retryCount > 3) {
+                        backupQueue.push(backupQueue.shift());
+                        backupItem.retryCount = 0;
+                    }
+                    
+                    localStorage.setItem('savingsBackupQueue', JSON.stringify(backupQueue));
+                }
+            });
+        }
+        
+        function showBackupNotification() {
+            const notification = document.createElement('div');
+            notification.style.cssText = `
+                position: fixed;
+                bottom: 20px;
+                right: 20px;
+                background: var(--warning);
+                color: white;
+                padding: 12px 20px;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+                z-index: 10000;
+                font-weight: 600;
+                animation: fadeIn 0.3s;
+                max-width: 300px;
+            `;
+            notification.innerHTML = `
+                <i class="fas fa-sync-alt"></i> 
+                ${backupQueue.length} data pending sync to Google Sheets
+            `;
+            document.body.appendChild(notification);
+            
+            setTimeout(() => {
+                notification.style.opacity = '0';
+                notification.style.transform = 'translateY(10px)';
+                notification.style.transition = 'opacity 0.3s, transform 0.3s';
+                setTimeout(() => notification.remove(), 300);
+            }, 3000);
+        }
+        
+        // ================== CORE FUNCTIONS ==================
+        
+        // Format currency in Indonesian Rupiah
+        function formatCurrency(amount) {
+            if (isNaN(amount) || amount === null || amount === undefined) {
+                amount = 0;
+            }
+            
+            return 'IDR ' + parseFloat(amount).toLocaleString('id-ID');
+        }
+        
+        // Safe number parsing - FIXED VERSION
+        function safeParseNumber(value) {
+            console.log('Parsing value:', value);
+            
+            if (!value || value === '' || value === 'IDR 0' || value === '0') {
+                console.log('Value kosong, return 0');
+                return 0;
+            }
+            
+            try {
+                // Remove formatting
+                let cleanedValue = value.toString().trim();
+                
+                // Remove "IDR " prefix if exists
+                if (cleanedValue.startsWith('IDR ')) {
+                    cleanedValue = cleanedValue.substring(4);
+                }
+                
+                // Remove thousand separators
+                cleanedValue = cleanedValue.replace(/\./g, '');
+                
+                // Replace comma with dot for decimal
+                cleanedValue = cleanedValue.replace(',', '.');
+                
+                console.log('Cleaned value:', cleanedValue);
+                
+                const num = parseFloat(cleanedValue);
+                console.log('Parsed number:', num);
+                
+                return isNaN(num) ? 0 : num;
+            } catch (error) {
+                console.error('Error parsing number:', error);
+                return 0;
+            }
+        }
+        
+        // Calculate savings for a person
+        function calculateSavings(person) {
+            const data = savingsData[person];
+            
+            // Sum all income with safe parsing
+            const totalIncome = data.income.reduce((sum, item) => {
+                const amount = typeof item.amount === 'number' ? item.amount : safeParseNumber(item.amount);
+                return sum + amount;
+            }, 0);
+            
+            // Sum all expenses with safe parsing
+            const totalExpenses = data.expenses.reduce((sum, item) => {
+                const amount = typeof item.amount === 'number' ? item.amount : safeParseNumber(item.amount);
+                return sum + amount;
+            }, 0);
+            
+            // Update savings
+            data.savings = totalIncome - totalExpenses;
+            
+            // Update display with animation
+            const savingsEl = person === 'kei' ? keiSavingsEl : carSavingsEl;
+            savingsEl.textContent = formatCurrency(data.savings);
+            
+            // Add animation when value changes
+            savingsEl.style.animation = 'balanceUpdate 0.6s ease';
+            setTimeout(() => {
+                savingsEl.style.animation = '';
+            }, 600);
+            
+            // Save to localStorage
+            saveDataToStorage();
+        }
+        
+        // Update undo button state
+        function updateUndoButton(person) {
+            const undoBtn = person === 'kei' ? keiUndoBtn : carUndoBtn;
+            const undoArea = person === 'kei' ? keiUndoArea : carUndoArea;
+            const incomeCount = savingsData[person].income.length;
+            
+            if (incomeCount > 0) {
+                undoBtn.disabled = false;
+                undoArea.classList.add('show');
+            } else {
+                undoBtn.disabled = true;
+                undoArea.classList.remove('show');
+            }
+        }
+        
+        // Render expenses list for a person
+        function renderExpenses(person) {
+            const expensesList = person === 'kei' ? keiExpensesList : carExpensesList;
+            const expenses = savingsData[person].expenses;
+            
+            // Clear the list with fade out animation
+            expensesList.style.opacity = '0';
+            expensesList.style.transform = 'translateY(-10px)';
+            
+            setTimeout(() => {
+                expensesList.innerHTML = '';
+                
+                if (expenses.length === 0) {
+                    expensesList.innerHTML = '<div class="empty-message">No expenses yet. Add your first expense above!</div>';
+                } else {
+                    // Add each expense item with animation
+                    expenses.forEach((expense, index) => {
+                        const expenseItem = document.createElement('div');
+                        expenseItem.className = `expense-item ${person}-expense-item`;
+                        expenseItem.style.animationDelay = `${index * 0.1}s`;
+                        expenseItem.innerHTML = `
+                            <div class="expense-details">
+                                <span class="expense-amount ${person}-expense-amount">${formatCurrency(expense.amount)}</span>
+                                <span class="expense-type">${expense.type}</span>
+                            </div>
+                            <button class="delete-expense" data-person="${person}" data-index="${index}">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        `;
+                        expensesList.appendChild(expenseItem);
+                    });
+                }
+                
+                // Fade in the updated list
+                expensesList.style.opacity = '1';
+                expensesList.style.transform = 'translateY(0)';
+                expensesList.style.transition = 'opacity 0.3s, transform 0.3s';
+                
+                // Add event listeners to delete buttons
+                expensesList.querySelectorAll('.delete-expense').forEach(button => {
+                    button.addEventListener('click', function() {
+                        const person = this.getAttribute('data-person');
+                        const index = parseInt(this.getAttribute('data-index'));
+                        
+                        // Add animation to deletion
+                        this.parentElement.style.opacity = '0';
+                        this.parentElement.style.transform = 'translateX(20px)';
+                        
+                        setTimeout(() => {
+                            // Remove the expense
+                            savingsData[person].expenses.splice(index, 1);
+                            
+                            // Re-render expenses and recalculate savings
+                            renderExpenses(person);
+                            calculateSavings(person);
+                        }, 300);
+                    });
+                });
+            }, 300);
+        }
+        
+        // Show numeric keypad for amount input
+        function showKeypad(inputField, person, inputType) {
+            currentInputField = inputField;
+            currentPerson = person;
+            currentInputType = inputType;
+            
+            // Set keypad enter button color based on person
+            const keypad = document.getElementById('keypad');
+            if (person === 'car') {
+                keypad.classList.add('car-keypad');
+            } else {
+                keypad.classList.remove('car-keypad');
+            }
+            
+            // Set initial value
+            let currentValue = inputField.value;
+            if (currentValue && currentValue.startsWith('IDR ')) {
+                currentValue = currentValue.substring(4);
+            }
+            
+            // Remove thousand separators for keypad display
+            currentValue = currentValue ? currentValue.replace(/\./g, '') : '0';
+            keypadDisplay.textContent = currentValue;
+            
+            // Show keypad with animation
+            keypadContainer.classList.add('show');
+        }
+        
+        // Hide keypad
+        function hideKeypad() {
+            keypadContainer.classList.remove('show');
+            currentInputField = null;
+            currentPerson = null;
+            currentInputType = null;
+        }
+        
+        // Add income for a person
+        function addIncome(person, amount, date) {
+            const amountNum = safeParseNumber(amount);
+            console.log(`Adding income for ${person}:`, { amount, amountNum, date });
+            
+            if (amountNum <= 0) {
+                alert('Please enter a valid income amount');
+                return false;
+            }
+            
+            if (!date) {
+                alert('Please select an income date');
+                return false;
+            }
+            
+            // Track index for undo functionality
+            savingsData[person].lastIncomeIndex = savingsData[person].income.length;
+            
+            // Add to income array
+            savingsData[person].income.push({
+                amount: amountNum,
+                date: date
+            });
+            
+            // SIMPAN KE GOOGLE SHEET
+            saveIncomeToSheet(person, amountNum, date);
+            
+            // Clear input fields
+            const amountField = document.querySelector(`.${person}-income-amount`);
+            const dateField = document.querySelector(`.${person}-income-date`);
+            
+            if (amountField) amountField.value = '';
+            if (dateField) dateField.value = new Date().toISOString().split('T')[0];
+            
+            // Recalculate savings with animation
+            calculateSavings(person);
+            
+            // Update undo button
+            updateUndoButton(person);
+            
+            // Show success animation on section
+            const section = document.querySelector(`.${person}-section`);
+            if (section) {
+                section.style.transform = 'translateY(-5px)';
+                setTimeout(() => {
+                    section.style.transform = '';
+                }, 300);
+                
+                // Animate the photo frame
+                const photoFrame = section.querySelector('.photo-frame');
+                if (photoFrame) {
+                    photoFrame.style.transform = 'rotate(-5deg) scale(1.1)';
+                    setTimeout(() => {
+                        photoFrame.style.transform = '';
+                    }, 500);
+                }
+            }
+            
+            return true;
+        }
+        
+        // Undo last income for a person
+        function undoLastIncome(person) {
+            const data = savingsData[person];
+            
+            if (data.income.length === 0) {
+                return;
+            }
+            
+            // Remove the last income entry
+            const lastIncome = data.income.pop();
+            
+            // Recalculate savings
+            calculateSavings(person);
+            
+            // Update undo button
+            updateUndoButton(person);
+            
+            // Show undo confirmation animation
+            const savingsEl = person === 'kei' ? keiSavingsEl : carSavingsEl;
+            savingsEl.style.color = 'var(--warning)';
+            setTimeout(() => {
+                savingsEl.style.color = person === 'kei' ? 'var(--kei-accent)' : 'var(--car-accent)';
+            }, 500);
+            
+            // Shake animation for photo frame
+            const section = document.querySelector(`.${person}-section`);
+            const photoFrame = section.querySelector('.photo-frame');
+            photoFrame.style.animation = 'none';
+            setTimeout(() => {
+                photoFrame.style.animation = 'float 0.5s ease 3';
+            }, 10);
+        }
+        
+        // Add expense for a person
+        function addExpense(person, amount, type) {
+            const amountNum = safeParseNumber(amount);
+            console.log(`Adding expense for ${person}:`, { amount, amountNum, type });
+            
+            if (amountNum <= 0) {
+                alert('Please enter a valid expense amount');
+                return false;
+            }
+            
+            if (!type || !type.trim()) {
+                alert('Please enter an expense description');
+                return false;
+            }
+            
+            // Add to expenses array
+            savingsData[person].expenses.push({
+                amount: amountNum,
+                type: type.trim()
+            });
+            
+            // SIMPAN KE GOOGLE SHEET
+            saveExpenseToSheet(person, amountNum, type.trim());
+            
+            // Clear input fields
+            const amountField = document.querySelector(`.${person}-expense-amount`);
+            const typeField = document.querySelector(`.${person}-expense-type`);
+            
+            if (amountField) amountField.value = '';
+            if (typeField) typeField.value = '';
+            
+            // Re-render expenses and recalculate savings
+            renderExpenses(person);
+            calculateSavings(person);
+            
+            return true;
+        }
+        
+        // Toggle dark/light mode
+        function toggleTheme() {
+            const body = document.body;
+            const isDarkMode = body.classList.contains('dark-mode');
+            
+            // Add transition effect
+            body.style.opacity = '0.8';
+            
+            setTimeout(() => {
+                if (isDarkMode) {
+                    body.classList.remove('dark-mode');
+                    body.classList.add('light-mode');
+                    themeIcon.className = 'fas fa-moon';
+                    themeText.textContent = 'Dark Mode';
+                } else {
+                    body.classList.remove('light-mode');
+                    body.classList.add('dark-mode');
+                    themeIcon.className = 'fas fa-sun';
+                    themeText.textContent = 'Light Mode';
+                }
+                
+                body.style.opacity = '1';
+                body.style.transition = 'opacity 0.4s';
+                
+                // Save theme preference
+                localStorage.setItem('savingsTheme', isDarkMode ? 'light' : 'dark');
+            }, 200);
+        }
+        
+        // Save data to localStorage
+        function saveDataToStorage() {
+            localStorage.setItem('savingsData', JSON.stringify(savingsData));
+        }
+        
+        // Load data from localStorage
+        function loadDataFromStorage() {
+            const savedData = localStorage.getItem('savingsData');
+            if (savedData) {
+                try {
+                    savingsData = JSON.parse(savedData);
+                    
+                    // Update displays
+                    calculateSavings('kei');
+                    calculateSavings('car');
+                    renderExpenses('kei');
+                    renderExpenses('car');
+                    
+                    // Update undo buttons
+                    updateUndoButton('kei');
+                    updateUndoButton('car');
+                } catch (error) {
+                    console.error('Error loading saved data:', error);
+                }
+            }
+        }
+        
+        // Load theme from localStorage
+        function loadThemeFromStorage() {
+            const savedTheme = localStorage.getItem('savingsTheme');
+            if (savedTheme === 'dark') {
+                document.body.classList.remove('light-mode');
+                document.body.classList.add('dark-mode');
+                themeIcon.className = 'fas fa-sun';
+                themeText.textContent = 'Light Mode';
+            }
+        }
+        
+        // Initialize the app
+        function initApp() {
+            // Set default date to today
+            const today = new Date().toISOString().split('T')[0];
+            document.querySelectorAll('input[type="date"]').forEach(input => {
+                if (input) {
+                    input.value = today;
+                    input.max = today;
+                }
+            });
+            
+            // Set photo emojis
+            document.querySelectorAll('.kei-section .photo-emoji').forEach(el => {
+                el.textContent = '🌸';
+            });
+            document.querySelectorAll('.car-section .photo-emoji').forEach(el => {
+                el.textContent = '🌟';
+            });
+            
+            // Initialize both savings to 0
+            keiSavingsEl.textContent = 'IDR 0';
+            carSavingsEl.textContent = 'IDR 0';
+            
+            // Load saved data and theme
+            loadDataFromStorage();
+            loadThemeFromStorage();
+            
+            // Load backup queue
+            backupQueue = JSON.parse(localStorage.getItem('savingsBackupQueue') || '[]');
+            if (backupQueue.length > 0) {
+                console.log(`📦 Loaded ${backupQueue.length} items in backup queue`);
+                setTimeout(() => showBackupNotification(), 1000);
+            }
+            
+            // Start retry interval for backup queue
+            setInterval(retryBackupQueue, 60000); // Coba setiap 1 menit
+            
+            // Add event listeners for amount inputs (show keypad)
+            document.querySelectorAll('.kei-income-amount, .kei-expense-amount, .car-income-amount, .car-expense-amount').forEach(input => {
+                input.addEventListener('focus', function(e) {
+                    e.preventDefault();
+                    const classes = this.className.split(' ');
+                    let person = null;
+                    let inputType = null;
+                    
+                    if (classes.includes('kei-income-amount')) {
+                        person = 'kei';
+                        inputType = 'income';
+                    } else if (classes.includes('kei-expense-amount')) {
+                        person = 'kei';
+                        inputType = 'expense';
+                    } else if (classes.includes('car-income-amount')) {
+                        person = 'car';
+                        inputType = 'income';
+                    } else if (classes.includes('car-expense-amount')) {
+                        person = 'car';
+                        inputType = 'expense';
+                    }
+                    
+                    showKeypad(this, person, inputType);
+                });
+            });
+            
+            // Add income buttons
+            document.getElementById('kei-add-income').addEventListener('click', function() {
+                const amount = document.querySelector('.kei-income-amount').value;
+                const date = document.querySelector('.kei-income-date').value;
+                const success = addIncome('kei', amount, date);
+                if (success) {
+                    console.log('Kei income added successfully');
+                }
+            });
+            
+            document.getElementById('car-add-income').addEventListener('click', function() {
+                const amount = document.querySelector('.car-income-amount').value;
+                const date = document.querySelector('.car-income-date').value;
+                const success = addIncome('car', amount, date);
+                if (success) {
+                    console.log('Car income added successfully');
+                }
+            });
+            
+            // Undo income buttons
+            keiUndoBtn.addEventListener('click', function() {
+                undoLastIncome('kei');
+            });
+            
+            carUndoBtn.addEventListener('click', function() {
+                undoLastIncome('car');
+            });
+            
+            // Add expense buttons
+            document.getElementById('kei-add-expense').addEventListener('click', function() {
+                const amount = document.querySelector('.kei-expense-amount').value;
+                const type = document.querySelector('.kei-expense-type').value;
+                const success = addExpense('kei', amount, type);
+                if (success) {
+                    console.log('Kei expense added successfully');
+                }
+            });
+            
+            document.getElementById('car-add-expense').addEventListener('click', function() {
+                const amount = document.querySelector('.car-expense-amount').value;
+                const type = document.querySelector('.car-expense-type').value;
+                const success = addExpense('car', amount, type);
+                if (success) {
+                    console.log('Car expense added successfully');
+                }
+            });
+            
+            // Keypad functionality
+            document.querySelectorAll('.keypad-key[data-value]').forEach(button => {
+                button.addEventListener('click', function() {
+                    const value = this.getAttribute('data-value');
+                    let currentValue = keypadDisplay.textContent.replace(/\./g, '');
+                    
+                    if (currentValue === '0' && value !== '.') {
+                        currentValue = '';
+                    }
+                    
+                    if (value === '.') {
+                        if (!currentValue.includes('.')) {
+                            keypadDisplay.textContent = currentValue + '.';
+                        }
+                    } else {
+                        keypadDisplay.textContent = currentValue + value;
+                    }
+                    
+                    formatKeypadDisplay();
+                });
+            });
+            
+            // Format keypad display with thousand separators
+            function formatKeypadDisplay() {
+                let value = keypadDisplay.textContent;
+                value = value.replace(/\./g, '');
+                
+                let parts = value.split('.');
+                let integerPart = parts[0];
+                let decimalPart = parts.length > 1 ? '.' + parts[1] : '';
+                
+                // Add thousand separators
+                integerPart = integerPart.replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+                keypadDisplay.textContent = integerPart + decimalPart;
+            }
+            
+            // Clear keypad
+            keypadClear.addEventListener('click', function() {
+                keypadDisplay.textContent = '0';
+            });
+            
+            // Close keypad
+            keypadClose.addEventListener('click', hideKeypad);
+            
+            // Enter key on keypad
+            keypadEnter.addEventListener('click', function() {
+                if (currentInputField) {
+                    let value = keypadDisplay.textContent.replace(/\./g, '');
+                    
+                    // Format with IDR prefix
+                    const formattedValue = 'IDR ' + value;
+                    currentInputField.value = formattedValue;
+                    
+                    console.log('Keypad done:', { value, formattedValue, field: currentInputField.className });
+                    
+                    hideKeypad();
+                    
+                    // Auto focus to next field
+                    setTimeout(() => {
+                        if (currentInputType === 'expense') {
+                            const typeField = document.querySelector(`.${currentPerson}-expense-type`);
+                            if (typeField) typeField.focus();
+                        } else if (currentInputType === 'income') {
+                            const dateField = document.querySelector(`.${currentPerson}-income-date`);
+                            if (dateField) dateField.focus();
+                        }
+                    }, 100);
+                }
+            });
+            
+            // Close keypad when clicking outside
+            keypadContainer.addEventListener('click', function(e) {
+                if (e.target === keypadContainer) {
+                    hideKeypad();
+                }
+            });
+            
+            // Allow Enter key on expense description to add the expense
+            document.querySelectorAll('.kei-expense-type, .car-expense-type').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const person = this.className.includes('kei') ? 'kei' : 'car';
+                        const amountField = document.querySelector(`.${person}-expense-amount`);
+                        const amount = amountField ? amountField.value : '';
+                        const type = this.value;
+                        
+                        const success = addExpense(person, amount, type);
+                        if (success) {
+                            this.value = '';
+                        }
+                    }
+                });
+            });
+            
+            // Allow Enter key on income date to add the income
+            document.querySelectorAll('.kei-income-date, .car-income-date').forEach(input => {
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const person = this.className.includes('kei') ? 'kei' : 'car';
+                        const amountField = document.querySelector(`.${person}-income-amount`);
+                        const amount = amountField ? amountField.value : '';
+                        const date = this.value;
+                        
+                        const success = addIncome(person, amount, date);
+                        if (success) {
+                            this.value = new Date().toISOString().split('T')[0];
+                        }
+                    }
+                });
+            });
+            
+            // Theme toggle event
+            themeToggle.addEventListener('click', toggleTheme);
+            
+            // Add hover animations to buttons
+            document.querySelectorAll('.btn').forEach(btn => {
+                btn.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-3px)';
+                });
+                
+                btn.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0)';
+                });
+            });
+            
+            // Add click animations to photo frames
+            document.querySelectorAll('.photo-frame').forEach(frame => {
+                frame.addEventListener('click', function() {
+                    this.style.transform = 'rotate(10deg) scale(1.15)';
+                    setTimeout(() => {
+                        this.style.transform = '';
+                    }, 500);
+                });
+            });
+            
+            // Auto-add example data for testing
+            setTimeout(() => {
+                const hasSavedData = localStorage.getItem('savingsData');
+                if (!hasSavedData) {
+                    const useExampleData = confirm("Show example data to see how it works?");
+                    if (useExampleData) {
+                        // Add example incomes
+                        addIncome('kei', '250000', today);
+                        addIncome('car', '300000', today);
+                        
+                        // Add example expenses
+                        setTimeout(() => {
+                            addExpense('kei', '45000', 'Coffee & snacks');
+                            addExpense('car', '120000', 'New game');
+                        }, 500);
+                        
+                        alert("Example data added! Try adding your own income/expenses.");
+                    }
+                }
+            }, 1000);
+        }
+        
+        // Start the app when DOM is loaded
+        document.addEventListener('DOMContentLoaded', initApp);
+    </script>
+</body>
+</html>
